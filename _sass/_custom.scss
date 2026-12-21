@@ -279,19 +279,50 @@ a {
 }
 
 /*
-   Responsive video embed
+   Video carousel (home page "Research Highlights")
+   --------------------------------------------------------------------------
+   One 16:9 video per slide; swipe / trackpad scroll snaps slide by slide.
+   Arrows and dots are added by assets/js/site.js.
    ========================================================================== */
 
-.video-embed {
-  position: relative;
-  padding-bottom: 56.25%;
-  height: 0;
-  overflow: hidden;
+.video-carousel {
   margin: 1rem 0 1.6rem;
+}
+
+.video-carousel__viewport {
+  position: relative;
+  overflow: hidden;
   border-radius: var(--radius);
   background: var(--surface-alt);
   box-shadow: var(--shadow-lift);
+}
 
+.video-carousel__track {
+  display: flex;
+  border-radius: inherit;
+  /* Safari otherwise ignores the rounded corners on playing video layers
+     (kept off the viewport because a mask would also clip its box-shadow) */
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.video-carousel__slide {
+  position: relative;
+  flex: 0 0 100%;
+  aspect-ratio: 16 / 9;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+
+  video,
   iframe {
     position: absolute;
     top: 0;
@@ -299,6 +330,92 @@ a {
     width: 100%;
     height: 100%;
     border: 0;
+  }
+
+  video {
+    display: block;
+    object-fit: contain;
+    background: #000;
+  }
+}
+
+.video-carousel__nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  margin-top: -1.2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.15s ease-in-out, background-color 0.15s ease-in-out;
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+    background: #fff;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  &--prev {
+    left: 0.75rem;
+  }
+
+  &--next {
+    right: 0.75rem;
+  }
+}
+
+.video-carousel__dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.15rem;
+  margin-top: 0.6rem;
+}
+
+.video-carousel__dot {
+  box-sizing: content-box;
+  width: 0.5rem;
+  height: 0.5rem;
+  padding: 0;
+  /* transparent border = bigger click target than the visible dot */
+  border: 0.35rem solid transparent;
+  border-radius: 999px;
+  background: var(--accent-border);
+  background-clip: padding-box;
+  cursor: pointer;
+  transition: width 0.2s ease-in-out, background-color 0.2s ease-in-out;
+
+  &:hover {
+    background-color: var(--accent);
+  }
+
+  &.is-active {
+    width: 1.4rem;
+    background-color: var(--accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
   }
 }
 
@@ -647,6 +764,25 @@ a {
   .news-box {
     max-height: 22em;
   }
+
+  .video-carousel__nav {
+    width: 2rem;
+    height: 2rem;
+    margin-top: -1rem;
+
+    &--prev {
+      left: 0.5rem;
+    }
+
+    &--next {
+      right: 0.5rem;
+    }
+
+    svg {
+      width: 0.95rem;
+      height: 0.95rem;
+    }
+  }
 }
 
 /*
@@ -667,7 +803,7 @@ a {
   }
 
   .bib,
-  .video-embed,
+  .video-carousel,
   .year-nav {
     display: none !important;
   }
