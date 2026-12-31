@@ -152,7 +152,7 @@ a {
   margin: 0 0 1.75rem;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: linear-gradient(135deg, #f6faff 0%, #ffffff 60%);
+  background: #f6faff;
   box-shadow: var(--shadow);
 
   p {
@@ -203,7 +203,6 @@ a {
   margin: 1.1rem 0 0;
   padding: 0.8rem 1rem;
   border: 1px solid var(--accent-border);
-  border-left: 4px solid var(--accent);
   border-radius: var(--radius-sm);
   background: var(--accent-soft);
   color: var(--accent-dark);
@@ -216,7 +215,6 @@ a {
 
   &--alert {
     border-color: #f3d2d2;
-    border-left-color: #c62828;
     background: #fff6f6;
     color: #9e2020;
   }
